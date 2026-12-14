@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "fa9580835d6c168ad2d7c16daf5866e9eea01a4492c88d9e132462819ff7f59b",
-      "source": {
-        "revision": "8b633d6935c5c125d50ea3475e7fc2a616a75fe9",
-        "path": "README.md",
-        "sha256": "ffdf442def6f4c2a1d8160c9b658cf80c8bdc5693a6f9401999db5d41dd3b047",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Problems and results on diophantine approximations, Section II, item 3, printed p. 62, Compositio Mathematica 16 (1964), prediction immediately after the limit equality.",
-        "prior_credit": "Paul Erdős made the prediction. Sangyoon Kwon and Shouqiao Wang independently proved the explicit Cauchy limit in writing in 2026. Wang formalized his proof. Kwon, Ibrahim Mian and Shayaan Siddique formalized Kwon’s approach with parts of Wang’s Gauss-map development. Each explicit limit yields the two predicted properties."
-      },
       "reading": {
         "en": {
           "statement": "For each $n$, define\n$$\nF_n(\\alpha)=\\frac{1}{\\log n}\\sum_{k=1}^{n}\\left(\\{k\\alpha\\}-\\frac12\\right).\n$$\n\nDoes there exist a strictly increasing and continuous function $g\\colon\\mathbb R\\to\\mathbb R$ such that, at every real threshold $c$, the following limit holds along the full integer sequence?\n$$\n\\lim_{n\\to\\infty}\\operatorname{Leb}\\left\\{\\alpha\\in(0,1)\\mid F_n(\\alpha)\\le c\\right\\}=g(c).\n$$\n\nThe Lean sum reverses the sign of each summand. For irrational $\\alpha$, $F_n(1-\\alpha)=-F_n(\\alpha)$. Reflection preserves Lebesgue measure, and the rational points have measure zero. The two sums therefore have the same distribution at each $n$.",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 1002 题极限分布函数的严格递增性与连续性",
           "value": "将逐点极限的严格递增性和连续性写成单独命题，可以核验 Erdős 对极限函数在整条实数轴上的预测。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "忽略 n=0 和 n=1 的有限前缀。α=0、1 由开区间排除。有理 α 的反射例外为零测集。事件使用 ≤，所有负、零、正阈值均被量化。",
+        "correspondence": {
+          "conclusion": "存在一个定义在整个实数轴上的实值函数，严格递增且连续，并且在每个实数阈值都等于相应有限阶段分布值的极限。",
+          "correspondence": "固定任意实数 c，两个候选极限给出同一个实数序列在非平凡的自然数 atTop 滤子上的极限。实数空间是 Hausdorff 空间，故两个极限值相等。对每个 c 应用此论证，再由函数外延性得到候选函数相等。 P 的见证同时给出每个阈值的极限、全实线严格递增性和全实线连续性。按极限唯一性，它等于已经存在的主问见证，因而继承主问的两端极限 0 和 1。若唯一极限满足两项性质，用同一个函数即可构造 P。 在同一逐点极限确实存在的前提下，¬P 等价于该唯一极限未同时满足两项性质。否则用该极限即可构造 P。反过来，只要唯一极限有一项性质失败，任何 P 的候选见证都因唯一性而失败。两份固定定理分别提供了存在前提。孤立的 ¬P 也可因逐点极限不存在而成立。",
+          "definitions": "统计量为零起点下从一到 n 的中心化分数部求和，乘自然对数的倒数。Lean 使用 Int.fract、Finset.Icc 和 Real.log，并将求和的符号反转。对每个 n≥2，反射 α↦1−α 保持开单位区间和勒贝格测度。对无理 α 及 k≥1，kα 不是整数，因而 {k(1−α)}=1−{kα}，得到 f(α,n)=−Fₙ(α)=Fₙ(1−α)。反射是自身的逆，有理点集为零测集，故两边在同一阈值 c 的闭下水平集测度相等。",
+          "hypotheses": "旋转参数在开单位区间上按勒贝格测度均匀取值。旋转从零开始，长度取确定的整数 n≥2，收敛沿完整序列。",
+          "reviewer": "site-review-ZSixofVv800sxc2tybW3iVF0WROI0Otfd6yDXcEFxVI",
+          "scope": "附问记录原文所预测的两项性质，主问另行记录累积分布函数的存在、单调不减和两端极限。已知存在性让同一个极限函数承接主问的端点条件。柯西公式用于文献推导。",
+          "source_statement": "Erdős 1964 年印本第 62 页、第 II 节第 3 项，在主问的逐点极限等式之后预测该极限严格递增且连续。冻结稿的中英文题面保留同一个统计量、阈值及两项性质。"
+        },
+        "dependencies": "目标用 Mathlib 的实数、自然数、实数对数、分数部、有限和、勒贝格测度和滤子极限。语义对应使用反射保测及实数序列极限唯一。Kwon 与 Wang 的固定结果分别给出 G(c)=1/2+arctan(2πc)/π，以及每个实数 c 的全序列收敛。由于 2π 和 1/π 为正，实反正切严格递增且连续，G 满足两项性质。反正切在两端趋于正负 π/2，故 G 也有主问要求的两端极限。",
+        "domains": "n 和 k 为自然数。k 的范围包含 1 与 n。α 的取样范围是实数开区间 (0,1)。c 以及 g 的输入和输出均为实数。",
+        "evidence": {
+          "audit_sha256": "0e1011ff8293868f4cd45b4da77a5953c10f15ae0e28f4839e32330b36e95d33",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7bc7ecee413ee327991f9b404c66ba9a817fa58054fb2e19b0eb257aa49dac95"
+        },
+        "nonvacuity": "取样区间测度为 1。自然数 atTop 是非平凡滤子，每个阈值都必须满足收敛。两份固定论文各自给出满足此收敛的同一个柯西函数。",
+        "preparer": "site-publication-8b633d6935c5c125d50ea3475e7fc2a616a75fe9",
+        "reviewer": "site-review-ZSixofVv800sxc2tybW3iVF0WROI0Otfd6yDXcEFxVI",
+        "source_sha256": "ffdf442def6f4c2a1d8160c9b658cf80c8bdc5693a6f9401999db5d41dd3b047",
+        "target_digest": "fa9580835d6c168ad2d7c16daf5866e9eea01a4492c88d9e132462819ff7f59b"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problems and results on diophantine approximations, Section II, item 3, printed p. 62, Compositio Mathematica 16 (1964), prediction immediately after the limit equality.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős made the prediction. Sangyoon Kwon and Shouqiao Wang independently proved the explicit Cauchy limit in writing in 2026. Wang formalized his proof. Kwon, Ibrahim Mian and Shayaan Siddique formalized Kwon’s approach with parts of Wang’s Gauss-map development. Each explicit limit yields the two predicted properties.",
+        "revision": "8b633d6935c5c125d50ea3475e7fc2a616a75fe9",
+        "sha256": "ffdf442def6f4c2a1d8160c9b658cf80c8bdc5693a6f9401999db5d41dd3b047"
+      },
+      "state": "ready",
+      "target_digest": "fa9580835d6c168ad2d7c16daf5866e9eea01a4492c88d9e132462819ff7f59b"
     }
   }
 }

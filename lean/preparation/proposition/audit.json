@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=2 已进入自然对数非零的范围。Lean 对 n=0、1 的总定义不改变自然数 atTop 的任何收敛结论。",
+      "clause": "normalized-sawtooth-sum-and-time-index",
+      "conclusion": "同一 n 与 α 的归一化统计量互为相反数，配合反射，两种有限阶段统计量具有同一分布。",
+      "definitions": "冻结稿用分数部减二分之一。Lean 用 Real.log 的倒数、Finset.Icc 的闭端点和 Int.fract，求和项采用相反符号。",
+      "dependencies": "对应使用实数自然对数、有限区间求和和 Mathlib 的实数分数部。有限前缀由 atTop 的最终相等消去。",
+      "hypotheses": "对数为自然对数，旋转初值固定为零，长度 n 是确定整数。没有随机起点或随机长度的参数。",
+      "nonvacuity": "对每个整数 n≥2，求和包含至少两个指标，对数为正，有限和与归一化在每个 α 上均有定义。",
+      "quantifiers": "对最终满足 n≥2 的每个自然数 n，内层对所有从 1 到 n 的自然数 k 求和。α 是实数，且在取测度时限制于开单位区间。",
+      "scope_and_credit": "这是 Erdős 第 II 节第 3 项的同一个固定零起点统计量，归一化方式沿用原印本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有理数及开区间端点无需逐点满足反射公式。有理数的零测性使测度不变，两个端点由开区间排除。阈值等号保留。",
+      "clause": "fractional-part-and-sign-reflection",
+      "conclusion": "对每个 n≥2，反射 α↦1−α 保持开单位区间和勒贝格测度。对无理 α 及 k≥1，kα 不是整数，因而 {k(1−α)}=1−{kα}，得到 f(α,n)=−Fₙ(α)=Fₙ(1−α)。反射是自身的逆，有理点集为零测集，故两边在同一阈值 c 的闭下水平集测度相等。",
+      "definitions": "令反射 R(α)=1−α。kR(α)=k−kα。非整数的负数分数部等于一减其分数部，整数平移保持分数部。",
+      "dependencies": "用分数部的整数平移恒等式和非整数取负恒等式，再用勒贝格测度的反射不变性及有理集零测性。",
+      "hypotheses": "无理 α 保证正整数 k 下 kα 非整数。反射保持开单位区间和勒贝格测度，区间内有理点集为零测集。",
+      "nonvacuity": "开单位区间中的无理数具有全测度。反射将该集合双射到自身，足以比较每个真实阈值事件。",
+      "quantifiers": "对每个 n≥2 的整数、每个 k∈{1,…,n} 及每个开单位区间内的无理 α，逐项分数部反射成立。",
+      "scope_and_credit": "反号等价解释了原印本与 Kwon、Wang 两条显式极限声明的符号约定。保测等价对命题和否定都成立。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=0 与 α=1 均在区间外。对所有有限阈值 c 使用同一个下水平关系，包含 f α n=c 的点。",
+      "clause": "uniform-unit-interval-and-threshold",
+      "conclusion": "事件是原文所说的分布函数事件，volume.toReal 得到原文所用的实数勒贝格测度，并保留 ≤ 的等号。",
+      "definitions": "Set.Ioo (0 : ℝ) 1 是开单位区间，f α n ≤ c 定义闭下水平事件，MeasureTheory.volume 是实数上的勒贝格测度。",
+      "dependencies": "分数部可测，有限和与定标可测，闭下水平集和开区间的交集可测。测度单调性给出有限性。",
+      "hypotheses": "概率仅在旋转参数 α 上取。单位区间本身的勒贝格测度为 1，无需额外缩放或引入新的概率变量。",
+      "nonvacuity": "整个取样区间质量为 1，每个事件作为其可测子集有界于 1，toReal 不会把无穷测度误作实数零。",
+      "quantifiers": "对每个实数 c 和每个固定整数 n，分别取满足条件的实数 α 的集合测度。阈值不依赖随机参数。",
+      "scope_and_credit": "原印本以同一开区间内满足 f≤c 的参数集合的测度定义有限阶段分布值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "严格不等式只要求于 x<y，相等输入自然不触发。x、y 可以位于实数轴上的任意位置。",
+      "clause": "existence-and-global-strict-increase",
+      "conclusion": "肯定方向证明该极限具有严格递增性，且同一个见证需满足连续子句。否定方向在存在前提下否掉两项性质的合取。",
+      "definitions": "StrictMono 在实数序下表达严格递增。存在量词的作用域同时覆盖严格递增、连续与所有阈值处的收敛。",
+      "dependencies": "使用 Mathlib 的 StrictMono 和实数顺序。把主问见证与本见证认作同一个函数依据实数极限唯一和函数外延性。",
+      "hypotheses": "主问或任一固定柯西极限定理提供同一统计量的全阈值逐点极限。由极限唯一性把已知极限与附问的见证联系起来。",
+      "nonvacuity": "有序实数域内存在大量不同输入，例如 0<1。柯西公式中参数和值的缩放都为正，提供严格递增见证。",
+      "quantifiers": "存在一个 g∶ℝ→ℝ 作为全局见证，并对任意两个实数 x<y 满足 g(x)<g(y)。全体阈值共用该见证。",
+      "scope_and_credit": "严格递增正是 Erdős 附问的第一项预测。主问允许单调函数存在平坦区间，附问检验由收敛所确定的那一个函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任意实数点都参加连续性判断，特别包含零和任何潜在跳点。无穷端点行为沿主问见证由唯一性继承。",
+      "clause": "continuity-of-the-real-limit-function",
+      "conclusion": "若证明目标，唯一的逐点极限处处连续。若该极限存在且在某个实数点不连续，任何合格见证都会与之相等，从而推出否定。",
+      "definitions": "Continuous g 采用实数的通常拓扑。它对应中英文中对极限函数连续的要求。",
+      "dependencies": "采用实数通常拓扑和 Mathlib 的 Continuous。文献推论使用反正切的连续性及复合保持连续。",
+      "hypotheses": "连续性是见证需要提供的性质，与严格递增性共同置于存在量词下。任一固定公式给出此 g 的候选值。",
+      "nonvacuity": "见证的定义域是整条实数轴。实反正切连续，与正比例缩放和平移复合，给出处处连续的柯西见证。",
+      "quantifiers": "Continuous g 要求在整个实数定义域上连续。这里的 g 与严格递增和逐点收敛两处所用的函数是同一对象。",
+      "scope_and_credit": "连续是 Erdős 附问的第二项预测。将两项性质施加于同一极限保留了原预测的内容。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "所有实数阈值都需收敛，包含潜在的不连续点。n=0、1 只构成 atTop 可忽略的有限前缀。",
+      "clause": "all-real-thresholds-full-sequence-limit",
+      "conclusion": "对各个 c 分别得到题面的极限等式。固定任意实数 c，两个候选极限给出同一个实数序列在非平凡的自然数 atTop 滤子上的极限。实数空间是 Hausdorff 空间，故两个极限值相等。对每个 c 应用此论证，再由函数外延性得到候选函数相等。 P 的见证同时给出每个阈值的极限、全实线严格递增性和全实线连续性。按极限唯一性，它等于已经存在的主问见证，因而继承主问的两端极限 0 和 1。若唯一极限满足两项性质，用同一个函数即可构造 P。 在同一逐点极限确实存在的前提下，¬P 等价于该唯一极限未同时满足两项性质。否则用该极限即可构造 P。反过来，只要唯一极限有一项性质失败，任何 P 的候选见证都因唯一性而失败。两份固定定理分别提供了存在前提。孤立的 ¬P 也可因逐点极限不存在而成立。",
+      "definitions": "Filter.Tendsto 以自然数的 atTop 为源滤子，以实数 g(c) 的邻域为目标滤子。各项为相应有限阶段的勒贝格分布值。",
+      "dependencies": "有限测度转换为实数之后使用标准实数滤子极限，Hausdorff 性保证同一序列的极限唯一。",
+      "hypotheses": "正负号两种统计量在每个 n≥2 和实数阈值的分布值相同。正反两向均沿同一个自然数序列取极限。",
+      "nonvacuity": "自然数 atTop 非平凡。序列可对每个 c 真正求极限，Kwon 和 Wang 的固定定理分别提供既有极限。",
+      "quantifiers": "∀ c : ℝ 位于同一个 g 的存在量词内。固定每个 c 后，沿所有充分大的自然数 n 取极限。",
+      "scope_and_credit": "原印本逐点极限等式决定附问所指的函数。两份 2026 年证明均覆盖每个实数阈值及完整整数序列。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7bc7ecee413ee327991f9b404c66ba9a817fa58054fb2e19b0eb257aa49dac95",
+  "repository": "lean4human/L4H-20261214-020323-FCB7-Erdos1002LimitStrictIncreaseAndContinuity",
+  "reviewer_operation": "site-review-ZSixofVv800sxc2tybW3iVF0WROI0Otfd6yDXcEFxVI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原印本在第 II 节第 3 项主问的极限等式之后直接预测严格递增与连续。冻结稿和目标逐条保留同一模型、全部阈值、完整序列及两项性质。对每个 n≥2，反射 α↦1−α 保持开单位区间和勒贝格测度。对无理 α 及 k≥1，kα 不是整数，因而 {k(1−α)}=1−{kα}，得到 f(α,n)=−Fₙ(α)=Fₙ(1−α)。反射是自身的逆，有理点集为零测集，故两边在同一阈值 c 的闭下水平集测度相等。 固定任意实数 c，两个候选极限给出同一个实数序列在非平凡的自然数 atTop 滤子上的极限。实数空间是 Hausdorff 空间，故两个极限值相等。对每个 c 应用此论证，再由函数外延性得到候选函数相等。 P 的见证同时给出每个阈值的极限、全实线严格递增性和全实线连续性。按极限唯一性，它等于已经存在的主问见证，因而继承主问的两端极限 0 和 1。若唯一极限满足两项性质，用同一个函数即可构造 P。 在同一逐点极限确实存在的前提下，¬P 等价于该唯一极限未同时满足两项性质。否则用该极限即可构造 P。反过来，只要唯一极限有一项性质失败，任何 P 的候选见证都因唯一性而失败。两份固定定理分别提供了存在前提。孤立的 ¬P 也可因逐点极限不存在而成立。 Kwon 与 Wang 的固定结果分别给出 G(c)=1/2+arctan(2πc)/π，以及每个实数 c 的全序列收敛。由于 2π 和 1/π 为正，实反正切严格递增且连续，G 满足两项性质。反正切在两端趋于正负 π/2，故 G 也有主问要求的两端极限。",
+  "source_digest": "ffdf442def6f4c2a1d8160c9b658cf80c8bdc5693a6f9401999db5d41dd3b047",
+  "target_id": "proposition"
+}
